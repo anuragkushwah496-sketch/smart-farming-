@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Add Waste | WasteValue{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <p class="eyebrow">WASTE ENTRY</p>
+    <h1>Add Waste Record</h1>
+    <p>Enter the business details and the quantity of waste generated.</p>
+</section>
+
+<form class="form-card" method="POST" action="{{ url_for('add_waste') }}">
+    <label for="business_name">Business / Organisation Name</label>
+    <input id="business_name" name="business_name" type="text" placeholder="Enter business name" required>
+
+    <label for="waste_type">Select Waste Category</label>
+    <select id="waste_type" name="waste_type" required>
+        <option value="">Choose waste type</option>
+        {% for item in waste_types %}
+        <option value="{{ item }}">{{ item }} – sample rate ₹{{ rates[item] }}/kg</option>
+        {% endfor %}
+    </select>
+
+    <label for="quantity">Waste Quantity (in kg)</label>
+    <input id="quantity" name="quantity" type="number" min="0.01" step="0.01" placeholder="Example: 5" required>
+
+    <div class="note">The estimated value is calculated using sample demonstration rates. It is not a live market price.</div>
+    <button class="btn" type="submit">Save Waste Record</button>
+</form>
+{% endblock %}

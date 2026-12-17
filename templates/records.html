@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Records | WasteValue{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <p class="eyebrow">SAVED DATA</p>
+    <h1>Waste Records</h1>
+    <p>All waste entries saved in the local SQLite database.</p>
+</section>
+
+{% if records %}
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr><th>ID</th><th>Business</th><th>Waste Type</th><th>Quantity</th><th>Est. Value</th><th>Recommendation</th><th>Date</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+    {% for record in records %}
+        <tr>
+            <td>{{ record.id }}</td>
+            <td>{{ record.business_name }}</td>
+            <td>{{ record.waste_type }}</td>
+            <td>{{ "%.2f"|format(record.quantity) }} kg</td>
+            <td>₹{{ "%.2f"|format(record.estimated_value) }}</td>
+            <td class="tip-cell">{{ record.recommendation }}</td>
+            <td>{{ record.created_at }}</td>
+            <td>
+                <form method="POST" action="{{ url_for('delete_record', record_id=record.id) }}" onsubmit="return confirm('Delete this record?');">
+                    <button class="delete-btn" type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+<div class="empty-state">
+    <div>📋</div>
+    <h2>No records yet</h2>
+    <p>Add your first waste record to see it here.</p>
+    <a class="btn" href="{{ url_for('add_waste') }}">Add Waste</a>
+</div>
+{% endif %}
+{% endblock %}

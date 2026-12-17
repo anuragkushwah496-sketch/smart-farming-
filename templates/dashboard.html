@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | WasteValue{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <p class="eyebrow">PROJECT OVERVIEW</p>
+    <h1>Waste Dashboard</h1>
+    <p>Category-wise summary of saved waste entries.</p>
+</section>
+
+{% if summary %}
+<div class="table-wrap">
+<table>
+    <thead><tr><th>Waste Category</th><th>No. of Records</th><th>Total Quantity</th><th>Estimated Value</th></tr></thead>
+    <tbody>
+    {% for item in summary %}
+    <tr>
+        <td>{{ item.waste_type }}</td>
+        <td>{{ item.record_count }}</td>
+        <td>{{ "%.2f"|format(item.total_quantity) }} kg</td>
+        <td>₹{{ "%.2f"|format(item.total_value) }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+<div class="empty-state">
+    <div>📊</div>
+    <h2>Dashboard is waiting for data</h2>
+    <p>Save a waste record first. Category summaries will appear here.</p>
+    <a class="btn" href="{{ url_for('add_waste') }}">Add Waste</a>
+</div>
+{% endif %}
+{% endblock %}
