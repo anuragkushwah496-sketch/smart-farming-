@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Home | WasteValue{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <p class="eyebrow">SMARTER WASTE. BETTER VALUE.</p>
+        <h1>Turn business waste into <span>new value.</span></h1>
+        <p class="hero-copy">Record waste, estimate its indicative value and find simple reuse or recycling guidance.</p>
+        <a class="btn" href="{{ url_for('add_waste') }}">＋ Add Waste Record</a>
+    </div>
+    <div class="hero-art">♻</div>
+</section>
+
+<section class="stats">
+    <div class="stat-card">
+        <p>Total Records</p>
+        <h2>{{ total_records }}</h2>
+        <small>Saved entries</small>
+    </div>
+    <div class="stat-card">
+        <p>Quantity Logged</p>
+        <h2>{{ "%.2f"|format(total_quantity) }} kg</h2>
+        <small>Across all records</small>
+    </div>
+    <div class="stat-card">
+        <p>Estimated Value</p>
+        <h2>₹{{ "%.2f"|format(total_value) }}</h2>
+        <small>Demo estimate</small>
+    </div>
+</section>
+
+<section class="info-section">
+    <div>
+        <p class="eyebrow">ABOUT THE PROJECT</p>
+        <h2>Waste should be managed, not ignored.</h2>
+        <p>WasteValue helps a business maintain basic records of recyclable and reusable waste. It is a simple academic prototype developed with HTML, CSS, Python, Flask and SQLite.</p>
+    </div>
+    <div class="category-list">
+        <span>Plastic</span><span>Paper</span><span>Metal</span>
+        <span>Glass</span><span>Organic</span><span>E-waste</span>
+    </div>
+</section>
+{% endblock %}
